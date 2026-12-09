@@ -1,27 +1,45 @@
-// Starting content. Edit here, or (easier) use the in-site Admin panel at /#/admin.
-// The Admin "Publish" button exports a site-data.json you drop into /public to make changes live for everyone.
+// Default content shipped with the site. Everything here can be edited
+// in the browser at /#/admin, then exported as site-data.json.
 
 export const seed = {
   brand: {
-    name: 'Varun × Shravani',
-    tagline: 'Web + AI Studio',
-    headline: 'We build premium websites and AI that actually ships.',
-    sub: 'Modern React sites with 3D, shaders and buttery motion — plus fine-tuned LLMs and RAG systems. A two-person studio, end to end.',
+    name: 'Betelmatrix',
+    tagline: 'Freelancing',
+    credit: 'Varun × Shravani',
     email: '',
+    whatsapp: '',
+    instagram: '',
     github: 'https://github.com/varunmulay-droid',
     huggingface: 'https://huggingface.co/Varun95',
   },
-  services: [
-    { icon: '◆', title: 'Premium Websites', text: 'React, 3D animations, shaders, smooth scroll and mobile-first layouts for showrooms, gyms, shops and firms.' },
-    { icon: '✦', title: 'AI / ML Models', text: 'QLoRA fine-tuning, RAG pipelines and evaluation — lightweight models adapted to your domain.' },
-    { icon: '▲', title: 'Research & Planning', text: 'Competitor research, content planning and UX structure before a single pixel is built.' },
+
+  capabilities: [
+    {
+      n: '01',
+      title: 'Web experiences',
+      text: 'Cinematic React front-ends with WebGL, shaders and considered motion — built for showrooms, studios, shops and firms that want to be remembered.',
+      tags: ['React', 'R3F', 'GLSL', 'GSAP'],
+    },
+    {
+      n: '02',
+      title: 'AI & ML systems',
+      text: 'Lightweight language models adapted to your domain with QLoRA, retrieval pipelines, and evaluation you can trust.',
+      tags: ['QLoRA', 'RAG', 'FastAPI', 'Hugging Face'],
+    },
+    {
+      n: '03',
+      title: 'Research & planning',
+      text: 'Audience and competitor research, content and information architecture — settled before a single pixel is designed.',
+      tags: ['Research', 'Content', 'UX structure'],
+    },
   ],
+
   team: [
     {
       id: 'varun',
       name: 'Varun Mulay',
       role: 'Developer',
-      bio: 'AI/ML and full-stack developer. Builds the React/Three.js front-ends and trains the models. BE IT, Savitribai Phule Pune University.',
+      bio: 'AI/ML and full-stack developer. Builds the WebGL front-ends and trains the models. BE Information Technology, Savitribai Phule Pune University.',
       photo: '',
       links: [
         { label: 'GitHub', url: 'https://github.com/varunmulay-droid' },
@@ -32,25 +50,28 @@ export const seed = {
       id: 'shravani',
       name: 'Shravani Dhole',
       role: 'Planning & Research',
-      bio: 'Leads client research, planning and content strategy so every project starts with a clear brief and a sharp structure.',
+      bio: 'Leads research, planning and content strategy, so every project starts with a clear brief and a sharp structure.',
       photo: '',
       links: [],
     },
   ],
+
   projects: [
     {
       id: 'medical-qwen-lora',
       title: 'Medical Reasoning LLM',
       category: 'AI/ML',
-      tagline: 'Qwen2.5-3B fine-tuned with QLoRA for medical reasoning',
+      year: '2026',
+      role: 'ML engineering',
+      motif: 'ai',
+      tagline: 'Qwen2.5-3B fine-tuned with QLoRA for medical reasoning.',
       description:
-        'Adapted a lightweight 4-bit Qwen2.5-3B-Instruct to medical reasoning using QLoRA (rank 16, alpha 16, dropout 0.05) on 19,526 curated Medical-O1-Reasoning-SFT examples. Only 29.9M parameters (~0.97%) were trained, giving a 27% lower evaluation loss than the base model on 1,954 held-out examples. Experimental research prototype — not a clinically validated medical system.',
+        'A lightweight 4-bit Qwen2.5-3B-Instruct adapted to medical reasoning with QLoRA (rank 16, alpha 16, dropout 0.05) on 19,526 curated Medical-O1-Reasoning-SFT examples. Only 29.9M parameters (~0.97%) were trained, for a 27% lower evaluation loss than the base model across 1,954 held-out examples. Experimental research prototype — not a clinically validated medical system.',
       tags: ['QLoRA', 'PEFT', 'Qwen2.5', 'Hugging Face', 'Colab'],
       highlights: [
         'Fault-tolerant training with checkpoint recovery and Hugging Face sync',
         'Assistant-only loss masking for structured reasoning outputs',
         '80/10/10 split with leakage auditing and early stopping',
-        '27% eval-loss reduction vs. base model',
       ],
       liveUrl: 'https://huggingface.co/Varun95/medical-qwen-lora',
       repoUrl: '',
@@ -59,11 +80,15 @@ export const seed = {
     },
     {
       id: 'car-showroom',
-      title: 'Car Showroom Website',
+      title: 'Car Showroom',
       category: 'Web',
-      tagline: 'Cinematic 3D showroom experience',
-      description: 'A premium showroom concept with immersive hero visuals, smooth scroll storytelling and a clean enquiry flow.',
-      tags: ['React', 'Three.js', 'Framer Motion'],
+      year: '2026',
+      role: 'Design & development',
+      motif: 'car',
+      tagline: 'A cinematic showroom experience.',
+      description:
+        'A premium showroom concept built around immersive hero visuals, scroll-driven storytelling and a clean enquiry flow.',
+      tags: ['React', 'Three.js', 'Motion'],
       highlights: ['3D hero and scroll-driven sections', 'Mobile-first layout'],
       liveUrl: '',
       repoUrl: '',
@@ -72,10 +97,14 @@ export const seed = {
     },
     {
       id: 'gym-site',
-      title: 'Gym Website',
+      title: 'Gym & Fitness',
       category: 'Web',
-      tagline: 'High-energy fitness brand site',
-      description: 'Bold typography, animated sections and class/plan pricing built to convert visitors into members.',
+      year: '2026',
+      role: 'Design & development',
+      motif: 'gym',
+      tagline: 'High-energy brand site that converts.',
+      description:
+        'Bold typography, animated sections and plan pricing, built to turn visitors into members on any screen.',
       tags: ['React', 'Animation', 'Responsive'],
       highlights: ['Plans and trainers sections', 'Fast, mobile-first'],
       liveUrl: '',
@@ -85,12 +114,16 @@ export const seed = {
     },
     {
       id: 'ice-cream-store',
-      title: 'Ice Cream Store (Velvet Scoop)',
+      title: 'Velvet Scoop',
       category: 'Web',
-      tagline: 'Playful 3D storefront with a chatbot',
-      description: 'A React + Three.js ice cream shop site with a rule-based chatbot and promo-ready visuals.',
+      year: '2026',
+      role: 'Design & development',
+      motif: 'icecream',
+      tagline: 'A playful 3D storefront with a built-in chatbot.',
+      description:
+        'A React + Three.js ice cream shop with 3D product visuals, a rule-based enquiry chatbot and promo-ready visuals.',
       tags: ['React', 'Three.js', 'Chatbot'],
-      highlights: ['3D product visuals', 'Built-in enquiry chatbot'],
+      highlights: ['3D product visuals', 'WhatsApp enquiry chatbot'],
       liveUrl: 'https://velvet-scoop.onrender.com',
       repoUrl: 'https://github.com/varunmulay-droid/ice-cream-shop-site',
       reelUrl: 'https://www.instagram.com/reel/DeOnJYSorvL/',
@@ -98,10 +131,14 @@ export const seed = {
     },
     {
       id: 'civil-engineers',
-      title: 'Civil Engineers Website',
+      title: 'Civil Engineers',
       category: 'Web',
-      tagline: 'Trust-first site for an engineering firm',
-      description: 'A credible, structured site showcasing services, completed projects and a clear contact path for engineering clients.',
+      year: '2026',
+      role: 'Design & development',
+      motif: 'civil',
+      tagline: 'A trust-first site for an engineering firm.',
+      description:
+        'A credible, structured site presenting services, completed work and a clear contact path for engineering clients.',
       tags: ['React', 'Corporate', 'Responsive'],
       highlights: ['Project portfolio layout', 'Clear lead-capture path'],
       liveUrl: '',

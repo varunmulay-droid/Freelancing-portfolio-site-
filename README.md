@@ -1,29 +1,38 @@
-# Freelancing Portfolio Site — Varun × Shravani
+# Betelmatrix Freelancing — Varun × Shravani
 
-Premium agency website: React + Vite, Three.js shader hero, Lenis smooth scroll, Framer Motion transitions, fully responsive.
+Cinematic studio site. React + Vite, React Three Fiber with custom GLSL, GSAP ScrollTrigger, Lenis, Tailwind + custom CSS, Motion.
 
-## Run locally
+## Run
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # outputs /dist
+npm run dev       # http://localhost:5173
+npm run build     # -> dist/
 ```
 
 ## Deploy (one touch)
-1. Push this repo to GitHub.
-2. Render Dashboard → **New → Blueprint** → select the repo. `render.yaml` does the rest (static site, SPA rewrite, caching).
+Render Dashboard → **New → Blueprint** → pick this repo. `render.yaml` configures a static site with SPA rewrite and asset caching.
 
-## Adding projects and photos (no code)
-Open **`/#/admin`** on the site.
-- **Projects → Add new project**: title, category (Web / AI/ML / Other), description, tags, highlights, live URL, GitHub URL, Instagram reel URL, cover image.
-- **Team & Photos**: upload your photo and Shravani's, edit bio, role and links.
-- **Brand & Links**: headline, contact email, GitHub / Hugging Face.
+## Add projects, photos, contact (no code)
+Open **`/#/admin`**.
+- **Projects** — add / edit / reorder / delete. Fields: title, category, year, role, tagline, description, tags, highlights, live / GitHub / reel URLs, and a screenshot.
+- **Team & photos** — upload each person's photo, edit bio, role and links; add more members.
+- **Brand & contact** — set the contact email (powers the "Start a project" button), WhatsApp, Instagram, GitHub, Hugging Face.
 
-Edits save in your browser instantly. To make them live for every visitor:
-1. Admin → **Publish / Export** (downloads `site-data.json`).
-2. Put that file in `public/site-data.json`, commit and push. Render redeploys automatically.
+Edits save in your browser. To make them live for everyone: **Publish / Export** → put the downloaded `site-data.json` in `public/` → commit and push.
+The admin has no password (the site is static); it only changes your own browser's copy until you publish the JSON.
 
-> Note: `/#/admin` is not password-protected (the site is static). It only changes your own browser's copy until you publish the JSON, so visitors can't alter the live site.
+Projects without a screenshot get a procedurally drawn editorial poster (pick its style in Admin). Upload a real screenshot to replace it — it feeds the same WebGL showcase.
 
-## Permanent content
-Edit `src/data/seed.js` for the default content shipped with the site.
+## Architecture
+```
+src/
+  webgl/    HeroScene (liquid-metal blob), Showcase (transition plane), glsl.js, Adaptive (dynamic DPR), fallbacks
+  components/  Hero, Statement, Capabilities, Work (pinned desktop / stacked mobile), Process, Team, Contact, Admin, Nav, Cursor, Magnetic, Reveal
+  hooks/    useSmoothScroll (Lenis on GSAP ticker), useMedia
+  lib/      gsap, lenis, quality tiers, posters, store
+  data/     seed.js (default content)
+```
+- **Hero shader:** simplex-noise vertex displacement with re-derived normals; fragment shades from a procedural studio environment (soft boxes + teal strip), thin-film iridescence and Fresnel. No textures.
+- **Showcase shader:** one canvas for all projects; noise-edged liquid wipe, chromatic split, pointer lens.
+- **Performance:** three/R3F are lazy-loaded chunks; canvases pause off-screen; quality tiers (vertex count, DPR ceiling, texture size) by device; frame-time-driven DPR adaptation.
+- **Fallbacks:** no WebGL / context loss → static matrix graphic (hero) and 2D posters (work). Mobile, tablet, short screens and `prefers-reduced-motion` use a calm stacked layout with no pinning, no Lenis, and a still hero frame.

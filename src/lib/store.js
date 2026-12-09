@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { seed } from './data/seed.js'
+import { seed } from '../data/seed.js'
 
-const KEY = 'portfolio-data-v1'
+const KEY = 'betelmatrix-data-v2'
 
 function readLocal() {
   try {
@@ -12,7 +12,7 @@ function readLocal() {
   }
 }
 
-// Priority: this browser's edits (admin) > /site-data.json (published) > seed.js
+// Priority: this browser's admin edits > /site-data.json (published) > seed.js
 export function useSiteData() {
   const [data, setData] = useState(() => readLocal() || seed)
 
@@ -20,7 +20,7 @@ export function useSiteData() {
     if (readLocal()) return
     fetch('/site-data.json', { cache: 'no-store' })
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
-      .then((j) => j && j.projects && setData(j))
+      .then((j) => j && j.projects && j.team && setData({ ...seed, ...j, brand: { ...seed.brand, ...j.brand } }))
       .catch(() => {})
   }, [])
 
@@ -29,20 +29,20 @@ export function useSiteData() {
     try {
       localStorage.setItem(KEY, JSON.stringify(next))
     } catch {
-      alert('Browser storage is full. Use smaller photos or export your data.')
+      alert('Browser storage is full. Use smaller photos, or export your data.')
     }
   }, [])
 
   const reset = useCallback(() => {
-    try { localStorage.removeItem(KEY) } catch {}
+    try { localStorage.removeItem(KEY) } catch { /* ignore */ }
     setData(seed)
   }, [])
 
   return { data, save, reset }
 }
 
-// Resize uploaded images so they stay small enough to store.
-export function fileToDataUrl(file, max = 900, quality = 0.82) {
+// Downscale uploads so they stay small enough to store and to upload as textures.
+export function fileToDataUrl(file, max = 1400, quality = 0.84) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onerror = reject
@@ -65,9 +65,3 @@ export function fileToDataUrl(file, max = 900, quality = 0.82) {
 
 export const slug = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.random().toString(36).slice(2, 6)
-
-export const hueFrom = (str) => {
-  let h = 0
-  for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) % 360
-  return h
-}
