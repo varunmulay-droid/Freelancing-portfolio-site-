@@ -15,7 +15,7 @@ export default function Capabilities({ items }) {
       <ul data-stagger id="cap-h" className="border-b border-bone/15">
         {items.map((c) => (
           <li key={c.n} className="group relative border-t border-bone/15 py-9 md:py-12">
-            <span className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-electric transition-transform duration-700 ease-out group-hover:scale-x-100" />
+            <span className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-gradient-to-r from-electric via-[#7c5cff] to-[#ff3d9a] transition-transform duration-700 ease-out group-hover:scale-x-100" />
             <div className="grid grid-cols-12 items-baseline gap-x-4 gap-y-5">
               <span className="col-span-2 font-mono text-xs text-bone/40 transition-colors group-hover:text-electric md:col-span-1">{c.n}</span>
               <h3 className="col-span-10 font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-none text-bone transition-transform duration-500 ease-out group-hover:translate-x-3 md:col-span-6">

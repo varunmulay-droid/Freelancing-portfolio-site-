@@ -39,7 +39,7 @@ function Blob({ quality, reduced }) {
     const base = wide ? Math.min(1.25, viewport.height * 0.36) : Math.min(0.9, viewport.width * 0.34)
     m.scale.setScalar(base * (1 - p * 0.3))
     m.position.set(
-      (wide ? viewport.width * 0.24 : 0) + x * 0.08,
+      (wide ? viewport.width * 0.27 : 0) + x * 0.08,
       (wide ? 0.05 : viewport.height * 0.2) + p * 1.4 + y * 0.06,
       0
     )

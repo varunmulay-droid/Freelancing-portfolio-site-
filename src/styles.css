@@ -11,7 +11,7 @@
 html { background: var(--ink); }
 body {
   margin: 0;
-  background: var(--ink);
+  background: transparent; /* html paints ink; lets the fixed aurora show through */
   color: var(--bone);
   font-family: 'Inter Tight', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -33,6 +33,19 @@ body::after {
   position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+
+/* aurora: soft teal / violet / magenta light drifting behind the page (gradients only, no blur filters) */
+.aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.aurora i { position: absolute; border-radius: 50%; will-change: transform; }
+.aurora i:nth-child(1) { width: 70vw; height: 70vw; left: -22vw; top: -18vw; background: radial-gradient(closest-side, rgba(25,240,210,.22), transparent); animation: drift1 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width: 75vw; height: 75vw; right: -25vw; top: 18vh; background: radial-gradient(closest-side, rgba(124,92,255,.34), transparent); animation: drift2 32s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width: 60vw; height: 60vw; left: 18vw; bottom: -30vw; background: radial-gradient(closest-side, rgba(255,61,154,.2), transparent); animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate3d(14vw, 10vh, 0) scale(1.15); } }
+@keyframes drift2 { to { transform: translate3d(-12vw, -8vh, 0) scale(.9); } }
+@keyframes drift3 { to { transform: translate3d(10vw, -14vh, 0) scale(1.2); } }
+
+/* gradient accent text */
+.grad-text { background: linear-gradient(100deg, #19f0d2 0%, #6fa8ff 45%, #b36bff 80%, #ff5fb0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* masked line reveal */
 .line { display: block; overflow: hidden; padding: 0 .08em .14em 0; margin-bottom: -.14em; }

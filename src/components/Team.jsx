@@ -12,7 +12,7 @@ function Portrait({ m }) {
           className="h-full w-full object-cover grayscale transition-[filter,transform] duration-[900ms] ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
         />
       ) : (
-        <div className="relative flex h-full w-full items-center justify-center" role="img" aria-label={m.name}>
+        <div className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(124,92,255,0.4),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(25,240,210,0.25),transparent_55%)]" role="img" aria-label={m.name}>
           <span className="absolute inset-0 dotgrid opacity-60" />
           <span className="relative font-display text-[clamp(8rem,22vw,16rem)] italic leading-none text-bone/90">{initial}</span>
         </div>

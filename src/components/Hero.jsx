@@ -80,7 +80,7 @@ export default function Hero({ brand }) {
   const useGL = gl && !failed
 
   return (
-    <section id="top" ref={root} className="relative min-h-[100svh] overflow-hidden bg-ink">
+    <section id="top" ref={root} className="relative min-h-[100svh] overflow-hidden">
       <div className={'absolute inset-0 transition-opacity duration-[1600ms] ' + (useGL ? (ready ? 'opacity-100' : 'opacity-0') : 'opacity-100')}>
         {useGL ? (
           <ErrorBoundary fallback={<HeroFallback />} onError={() => setFailed(true)}>
@@ -94,7 +94,7 @@ export default function Hero({ brand }) {
       </div>
 
       {/* readability veil for the lower-left headline */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
 
       <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-between px-[5vw] [@media(orientation:portrait)]:justify-end pb-[7vh] pt-28">
         <div className="flex justify-start [@media(orientation:portrait)]:hidden">
@@ -114,7 +114,7 @@ export default function Hero({ brand }) {
             lines={[
               'We build websites',
               <span key="2" className="ml-[8vw] md:ml-[14vw]">that feel</span>,
-              <em key="3" className="pr-[0.1em] text-electric not-italic md:italic">alive.</em>,
+              <em key="3" className="grad-text pr-[0.1em] not-italic md:italic">alive.</em>,
             ]}
           />
 

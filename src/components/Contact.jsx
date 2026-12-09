@@ -23,7 +23,7 @@ export default function Contact({ brand }) {
         as="h2"
         label="Let's make something that moves."
         className="font-display text-[clamp(3.2rem,11vw,11rem)] leading-[0.9] tracking-[-0.02em]"
-        lines={["Let's make something", <em key="2" className="ml-[6vw] italic text-electric">that moves.</em>]}
+        lines={["Let's make something", <em key="2" className="grad-text ml-[6vw] pr-[0.1em] italic">that moves.</em>]}
       />
       <div id="contact-h" className="mt-14 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
         <p data-fade className="max-w-sm text-[15px] leading-relaxed text-bone/60">
@@ -35,7 +35,7 @@ export default function Contact({ brand }) {
             target={act.href.startsWith('mailto') ? undefined : '_blank'}
             rel="noreferrer"
             data-cursor="Go"
-            className="grid h-40 w-40 place-items-center rounded-full bg-electric px-4 text-center text-[13px] font-medium uppercase leading-tight tracking-wide text-ink transition-transform duration-500 hover:scale-105 md:h-48 md:w-48"
+            className="grid h-40 w-40 place-items-center rounded-full bg-gradient-to-br from-electric via-[#6fa8ff] to-[#9b6bff] px-4 text-center text-[13px] font-medium uppercase leading-tight tracking-wide text-ink transition-transform duration-500 hover:scale-105 md:h-48 md:w-48"
           >
             Start a<br />project
             <span className="sr-only"> — {act.label}</span>

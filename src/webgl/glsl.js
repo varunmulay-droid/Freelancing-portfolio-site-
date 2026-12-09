@@ -115,7 +115,8 @@ vec3 env(vec3 r){
   col+=vec3(0.0,1.0,0.82)*smoothstep(0.12,0.02,abs(az+1.55))*smoothstep(0.9,0.1,abs(y))*4.0;
   col+=vec3(0.9,0.95,1.0)*smoothstep(0.05,0.0,abs(az-2.9))*smoothstep(0.9,0.2,abs(y))*2.0;
   col+=vec3(0.5)*smoothstep(0.03,0.0,abs(y+0.12))*0.35;
-  col+=vec3(0.0,0.35,0.3)*smoothstep(-0.2,-1.0,y)*0.35;
+  col+=vec3(0.9,0.2,0.65)*smoothstep(-0.1,-1.0,y)*0.5;
+  col+=vec3(0.45,0.3,1.0)*smoothstep(0.14,0.03,abs(az-2.3))*smoothstep(0.9,0.1,abs(y))*3.0;
   return col;
 }
 
@@ -129,8 +130,8 @@ void main(){
   // thin-film interference, tamed so the metal stays graphite/white/teal
   float th=0.55+vD*2.2+N.y*0.25;
   vec3 irid=0.5+0.5*cos(6.28318*(th/(ndv*0.7+0.3)*vec3(1.0,1.07,1.18)+vec3(0.0,0.28,0.58)));
-  irid=mix(vec3(dot(irid,vec3(0.333))),irid,0.8);
-  vec3 tint=mix(vec3(0.86,0.88,0.9),irid,0.28+0.45*fres);
+  irid=mix(vec3(dot(irid,vec3(0.333))),irid,1.0);
+  vec3 tint=mix(vec3(0.86,0.88,0.9),irid,0.42+0.5*fres);
 
   vec3 col=env(R)*tint;
   col=mix(col,env(normalize(R+N*0.35))*tint,0.25); // rough second lobe

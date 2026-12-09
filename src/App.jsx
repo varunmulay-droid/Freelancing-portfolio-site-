@@ -65,6 +65,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-electric focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <Cursor />
       <Nav brand={data.brand} admin={admin} />
       <div id="main">
