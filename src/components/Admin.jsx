@@ -17,7 +17,7 @@ function download(name, text) {
   URL.revokeObjectURL(a.href)
 }
 
-export default function Admin({ data, save, reset }) {
+export default function Admin({ data, save, reset, onLogout }) {
   const [tab, setTab] = useState('projects')
   const [editing, setEditing] = useState(null)
   const fileRef = useRef(null)
@@ -69,6 +69,7 @@ export default function Admin({ data, save, reset }) {
         </div>
         <div className="flex gap-3">
           <a href="#/" className="btn-pill">← View site</a>
+          {onLogout && <button className="btn-pill" onClick={onLogout}>Log out</button>}
           <button className="btn-pill btn-solid" onClick={() => download('site-data.json', JSON.stringify(data, null, 2))}>Publish / Export</button>
         </div>
       </div>

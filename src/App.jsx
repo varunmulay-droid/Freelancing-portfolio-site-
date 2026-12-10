@@ -15,7 +15,7 @@ import Team from './components/Team.jsx'
 import Contact from './components/Contact.jsx'
 import { useReveals } from './components/Reveal.jsx'
 
-const Admin = lazy(() => import('./components/Admin.jsx'))
+const Admin = lazy(() => import('./components/AdminGate.jsx'))
 
 function useHash() {
   const [h, setH] = useState(window.location.hash || '#/')

@@ -19,7 +19,7 @@ Open **`/#/admin`**.
 - **Brand & contact** — set the contact email (powers the "Start a project" button), WhatsApp, Instagram, GitHub, Hugging Face.
 
 Edits save in your browser. To make them live for everyone: **Publish / Export** → put the downloaded `site-data.json` in `public/` → commit and push.
-The admin has no password (the site is static); it only changes your own browser's copy until you publish the JSON.
+`/#/admin` sits behind a login. Because the site is static, this is a browser-side gate (only a salted PBKDF2 hash is in the code), not server security. The admin only changes your own browser's copy until you publish the JSON, so visitors cannot alter the live site. To change the login, recompute `HASH` in `src/components/AdminGate.jsx` (see the comment there).
 
 Projects without a screenshot get a procedurally drawn editorial poster (pick its style in Admin). Upload a real screenshot to replace it — it feeds the same WebGL showcase.
 
