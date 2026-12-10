@@ -43,7 +43,7 @@ function Site({ data }) {
 }
 
 export default function App() {
-  const { data, save, reset } = useSiteData()
+  const { data, ready, save, reset, saveState } = useSiteData()
   const hash = useHash()
   const admin = hash.startsWith('#/admin')
   const reduced = useReducedMotion()
@@ -89,11 +89,11 @@ export default function App() {
       <div id="main">
         {admin ? (
           <Suspense fallback={null}>
-            <Admin data={data} save={save} reset={reset} />
+            <Admin data={data} save={save} reset={reset} saveState={saveState} />
           </Suspense>
-        ) : (
+        ) : ready ? (
           <Site data={data} />
-        )}
+        ) : null}
       </div>
     </>
   )

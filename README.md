@@ -1,38 +1,54 @@
-# Betelmatrix Freelancing — Varun × Shravani
+# Betelmatrix — Freelancing · Varun × Shravani
 
-Cinematic studio site. React + Vite, React Three Fiber with custom GLSL, GSAP ScrollTrigger, Lenis, Tailwind + custom CSS, Motion.
+Cinematic agency site. React + Vite, React Three Fiber + custom GLSL, GSAP ScrollTrigger, Lenis, Motion, Tailwind.
+A small Node/Express backend serves the site, stores content, handles uploads and protects the admin.
 
-## Run
+## Run locally
+
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # -> dist/
+cp .env.example .env          # then fill in ADMIN_ID / ADMIN_PASSWORD
+npm run build && npm start    # http://localhost:3000
 ```
 
-## Deploy (one touch)
-Render Dashboard → **New → Blueprint** → pick this repo. `render.yaml` configures a static site with SPA rewrite and asset caching.
+Frontend dev with hot reload: run `npm start` in one terminal and `npm run dev` in another
+(Vite proxies `/api` and `/uploads` to port 3000).
 
-## Add projects, photos, contact (no code)
-Open **`/#/admin`**.
-- **Projects** — add / edit / reorder / delete. Fields: title, category, year, role, tagline, description, tags, highlights, live / GitHub / reel URLs, and a screenshot.
-- **Team & photos** — upload each person's photo, edit bio, role and links; add more members.
-- **Brand & contact** — set the contact email (powers the "Start a project" button), WhatsApp, Instagram, GitHub, Hugging Face.
+## Admin
 
-Edits save in your browser. To make them live for everyone: **Publish / Export** → put the downloaded `site-data.json` in `public/` → commit and push.
-`/#/admin` sits behind a login. Because the site is static, this is a browser-side gate (only a salted PBKDF2 hash is in the code), not server security. The admin only changes your own browser's copy until you publish the JSON, so visitors cannot alter the live site. To change the login, recompute `HASH` in `src/components/AdminGate.jsx` (see the comment there).
+Open `/#/admin` and log in. Changes autosave to the server and go live immediately:
+add / edit / reorder projects, upload screenshots and team photos, edit bios, brand and contact details.
+"Export backup" downloads a JSON copy; "Import backup" restores one.
 
-Projects without a screenshot get a procedurally drawn editorial poster (pick its style in Admin). Upload a real screenshot to replace it — it feeds the same WebGL showcase.
+Credentials come **only from environment variables** — never from the repo:
 
-## Architecture
+| Variable | Purpose |
+| --- | --- |
+| `ADMIN_ID` | admin username (case-insensitive) |
+| `ADMIN_PASSWORD` | admin password, **or** use `ADMIN_PASSWORD_HASH` (`npm run hash -- "password"`) |
+| `SESSION_SECRET` | signs the session cookie (Render generates one) |
+| `DATA_DIR` | where `site.json` and `uploads/` live |
+
+Security: salted scrypt verification, HttpOnly + SameSite=Strict signed session cookie, login rate limit
+(5 failures / 15 min / IP), same-origin check on writes, strict server-side validation of all saved content,
+JPEG-only uploads checked by magic bytes, CSP and security headers.
+
+## Deploy on Render
+
+1. Render → **New → Blueprint** → pick this repo (uses `render.yaml`).
+2. When prompted, set `ADMIN_ID` and `ADMIN_PASSWORD`.
+3. Deploy.
+
+**Data persistence:** the free plan's disk is ephemeral — admin edits and uploads are lost on redeploy/restart.
+For a permanent site use a paid plan with a disk: uncomment the `disk` block in `render.yaml` and set `DATA_DIR=/var/data`.
+Until then, use "Export backup" regularly, or commit seed changes to `src/data/seed.js`.
+
+## Structure
+
 ```
-src/
-  webgl/    HeroScene (liquid-metal blob), Showcase (transition plane), glsl.js, Adaptive (dynamic DPR), fallbacks
-  components/  Hero, Statement, Capabilities, Work (pinned desktop / stacked mobile), Process, Team, Contact, Admin, Nav, Cursor, Magnetic, Reveal
-  hooks/    useSmoothScroll (Lenis on GSAP ticker), useMedia
-  lib/      gsap, lenis, quality tiers, posters, store
-  data/     seed.js (default content)
+server/      Express API, auth, uploads, sanitising
+src/webgl/   hero scene, showcase transition shader, GLSL, fallbacks
+src/components/  sections, admin, brief form (WhatsApp)
+src/lib/     gsap/lenis setup, quality tiers, data store, api client
+src/data/seed.js  default content
 ```
-- **Hero shader:** simplex-noise vertex displacement with re-derived normals; fragment shades from a procedural studio environment (soft boxes + teal strip), thin-film iridescence and Fresnel. No textures.
-- **Showcase shader:** one canvas for all projects; noise-edged liquid wipe, chromatic split, pointer lens.
-- **Performance:** three/R3F are lazy-loaded chunks; canvases pause off-screen; quality tiers (vertex count, DPR ceiling, texture size) by device; frame-time-driven DPR adaptation.
-- **Fallbacks:** no WebGL / context loss → static matrix graphic (hero) and 2D posters (work). Mobile, tablet, short screens and `prefers-reduced-motion` use a calm stacked layout with no pinning, no Lenis, and a still hero frame.

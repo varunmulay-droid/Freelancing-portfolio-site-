@@ -1,67 +1,68 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { seed } from '../data/seed.js'
-
-const KEY = 'betelmatrix-data-v2'
-
-function readLocal() {
-  try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
-}
-
-// Priority: this browser's admin edits > /site-data.json (published) > seed.js
-export function useSiteData() {
-  const [data, setData] = useState(() => readLocal() || seed)
-
-  useEffect(() => {
-    if (readLocal()) return
-    fetch('/site-data.json', { cache: 'no-store' })
-      .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
-      .then((j) => j && j.projects && j.team && setData({ ...seed, ...j, brand: { ...seed.brand, ...j.brand } }))
-      .catch(() => {})
-  }, [])
-
-  const save = useCallback((next) => {
-    setData(next)
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next))
-    } catch {
-      alert('Browser storage is full. Use smaller photos, or export your data.')
-    }
-  }, [])
-
-  const reset = useCallback(() => {
-    try { localStorage.removeItem(KEY) } catch { /* ignore */ }
-    setData(seed)
-  }, [])
-
-  return { data, save, reset }
-}
-
-// Downscale uploads so they stay small enough to store and to upload as textures.
-export function fileToDataUrl(file, max = 1400, quality = 0.84) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = reject
-    reader.onload = () => {
-      const img = new Image()
-      img.onerror = reject
-      img.onload = () => {
-        const scale = Math.min(1, max / Math.max(img.width, img.height))
-        const c = document.createElement('canvas')
-        c.width = Math.round(img.width * scale)
-        c.height = Math.round(img.height * scale)
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-        resolve(c.toDataURL('image/jpeg', quality))
-      }
-      img.src = reader.result
-    }
-    reader.readAsDataURL(file)
-  })
-}
+import { api } from './api.js'
 
 export const slug = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.random().toString(36).slice(2, 6)
+
+const merge = (j) => ({ ...seed, ...j, brand: { ...seed.brand, ...j.brand } })
+
+// Site content lives on the server (GET /api/site). Falls back to seed.js if the
+// server has nothing saved yet — or isn't reachable (e.g. plain `vite` dev).
+// Admin edits autosave (debounced) to PUT /api/site.
+export function useSiteData() {
+  const [data, setData] = useState(seed)
+  const [ready, setReady] = useState(false)
+  const [saveState, setSaveState] = useState('idle') // idle | pending | saving | saved | error | unauth
+  const latest = useRef(seed)
+  const timer = useRef(null)
+
+  useEffect(() => {
+    const ac = new AbortController()
+    const t = setTimeout(() => ac.abort(), 2500)
+    fetch('/api/site', { signal: ac.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j?.data?.projects && j.data.team) {
+          const m = merge(j.data)
+          latest.current = m
+          setData(m)
+        }
+      })
+      .catch(() => {})
+      .finally(() => { clearTimeout(t); setReady(true) })
+    return () => { clearTimeout(t); ac.abort() }
+  }, [])
+
+  const flush = useCallback(async () => {
+    setSaveState('saving')
+    try {
+      await api('/api/site', { method: 'PUT', json: latest.current })
+      setSaveState('saved')
+    } catch (e) {
+      setSaveState(e.status === 401 ? 'unauth' : 'error')
+    }
+  }, [])
+
+  const save = useCallback((next) => {
+    latest.current = next
+    setData(next)
+    setSaveState('pending')
+    clearTimeout(timer.current)
+    timer.current = setTimeout(flush, 700)
+  }, [flush])
+
+  const reset = useCallback(async () => {
+    clearTimeout(timer.current)
+    try {
+      await api('/api/site', { method: 'DELETE' })
+      setSaveState('saved')
+    } catch (e) {
+      setSaveState(e.status === 401 ? 'unauth' : 'error')
+    }
+    latest.current = seed
+    setData(seed)
+  }, [])
+
+  return { data, ready, save, reset, saveState }
+}

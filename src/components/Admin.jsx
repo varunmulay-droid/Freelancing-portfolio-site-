@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { fileToDataUrl, slug } from '../lib/store.js'
+import { slug } from '../lib/store.js'
+import { uploadImage } from '../lib/api.js'
 import { MOTIF_OPTIONS } from '../lib/posters.js'
 
 const blank = {
@@ -17,10 +18,29 @@ function download(name, text) {
   URL.revokeObjectURL(a.href)
 }
 
-export default function Admin({ data, save, reset, onLogout }) {
+const STATUS = {
+  idle: ['', 'text-bone/40'],
+  pending: ['Unsaved changes…', 'text-bone/50'],
+  saving: ['Saving…', 'text-bone/50'],
+  saved: ['✓ Saved — live on the site', 'text-electric'],
+  error: ['Could not save — check your connection and edit again', 'text-[#ff8aa5]'],
+  unauth: ['Session expired', 'text-[#ff8aa5]'],
+}
+
+// Upload to the server; alert on failure instead of silently losing the photo.
+async function pickImage(file, max) {
+  try { return await uploadImage(file, max) } catch (e) {
+    alert(e.status === 401 ? 'Your session expired — log in again.' : `Upload failed: ${e.message}`)
+    return null
+  }
+}
+
+export default function Admin({ data, save, reset, saveState = 'idle', onLogout }) {
   const [tab, setTab] = useState('projects')
   const [editing, setEditing] = useState(null)
   const fileRef = useRef(null)
+
+  useEffect(() => { if (saveState === 'unauth') onLogout?.() }, [saveState, onLogout])
 
   const upsert = (p) => {
     const exists = data.projects.some((x) => x.id === p.id)
@@ -50,7 +70,7 @@ export default function Admin({ data, save, reset, onLogout }) {
       if (!j.projects || !j.team) throw new Error('bad')
       save(j)
     } catch {
-      alert('That file is not a valid site-data.json')
+      alert('That file is not a valid backup')
     }
     e.target.value = ''
   }
@@ -64,13 +84,14 @@ export default function Admin({ data, save, reset, onLogout }) {
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">Studio dashboard</p>
           <h1 className="mt-3 font-display text-5xl md:text-6xl">Manage the site</h1>
           <p className="mt-3 max-w-xl text-sm text-bone/60">
-            Edits save in this browser straight away. Press <b className="text-bone">Publish / Export</b> to download <code>site-data.json</code>, put it in <code>public/</code>, and push — then everyone sees it.
+            Changes save to the server automatically and go live on the site straight away.
           </p>
+          <p role="status" className={'mt-2 font-mono text-[11px] uppercase tracking-[0.14em] ' + STATUS[saveState][1]}>{STATUS[saveState][0]}</p>
         </div>
         <div className="flex gap-3">
           <a href="#/" className="btn-pill">← View site</a>
           {onLogout && <button className="btn-pill" onClick={onLogout}>Log out</button>}
-          <button className="btn-pill btn-solid" onClick={() => download('site-data.json', JSON.stringify(data, null, 2))}>Publish / Export</button>
+          <button className="btn-pill btn-solid" onClick={() => download('site-backup.json', JSON.stringify(data, null, 2))}>Export backup</button>
         </div>
       </div>
 
@@ -119,7 +140,7 @@ export default function Admin({ data, save, reset, onLogout }) {
                     </div>
                     <label className="btn-mini cursor-pointer">
                       Upload photo
-                      <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) updateMember(m.id, { photo: await fileToDataUrl(f, 900) }) }} />
+                      <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const u = await pickImage(f, 900); if (u) updateMember(m.id, { photo: u }); e.target.value = '' }} />
                     </label>
                     {m.photo && <button className="btn-mini danger" onClick={() => updateMember(m.id, { photo: '' })}>Remove photo</button>}
                   </div>
@@ -149,7 +170,7 @@ export default function Admin({ data, save, reset, onLogout }) {
                 </label>
               ))}
               <div className="mt-2 flex flex-wrap gap-3">
-                <button className="btn-pill" onClick={() => fileRef.current.click()}>Import site-data.json</button>
+                <button className="btn-pill" onClick={() => fileRef.current.click()}>Import backup</button>
                 <input ref={fileRef} type="file" accept="application/json" hidden onChange={importFile} />
                 <button className="btn-mini danger" onClick={() => confirm('Reset every edit in this browser to the original content?') && reset()}>Reset to defaults</button>
               </div>
@@ -210,7 +231,7 @@ function ProjectForm({ initial, onSave, onCancel }) {
           {p.image && <img className="h-14 w-20 object-cover" src={p.image} alt="" />}
           <label className="btn-mini cursor-pointer">
             {p.image ? 'Change screenshot' : 'Upload screenshot'}
-            <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setP({ ...p, image: await fileToDataUrl(f, 1600) }) }} />
+            <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const u = await pickImage(f, 1600); if (u) setP((cur) => ({ ...cur, image: u })); e.target.value = '' }} />
           </label>
           {p.image && <button type="button" className="btn-mini danger" onClick={() => setP({ ...p, image: '' })}>Remove</button>}
         </div>
