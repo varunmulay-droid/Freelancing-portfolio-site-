@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ScrollTrigger } from './lib/gsap.js'
 import { useSiteData } from './lib/store.js'
 import { useReducedMotion } from './hooks/useMedia.js'
@@ -49,6 +49,21 @@ export default function App() {
 
   useSmoothScroll(!reduced && !admin)
 
+  const bar = useRef(null)
+  useEffect(() => {
+    const f = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight
+      if (bar.current) bar.current.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`
+    }
+    f()
+    window.addEventListener('scroll', f, { passive: true })
+    window.addEventListener('resize', f)
+    return () => {
+      window.removeEventListener('scroll', f)
+      window.removeEventListener('resize', f)
+    }
+  }, [])
+
   useEffect(() => {
     if (admin) window.scrollTo(0, 0)
     document.title = admin ? 'Admin — Betelmatrix' : `${data.brand.name} ${data.brand.tagline} — ${data.brand.credit}`
@@ -65,7 +80,8 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-electric focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
-      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
+      <div className="aurora" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+      <div ref={bar} className="progress" aria-hidden="true" />
       <Cursor />
       <Nav brand={data.brand} admin={admin} />
       <div id="main">

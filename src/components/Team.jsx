@@ -3,7 +3,7 @@ import { Lines } from './Reveal.jsx'
 function Portrait({ m }) {
   const initial = m.name.trim()[0]?.toUpperCase() || '?'
   return (
-    <div data-clip className="group relative aspect-[4/5] w-full overflow-hidden bg-graphite-800">
+    <div data-clip className="grad-border group relative aspect-[4/5] w-full overflow-hidden bg-graphite-800">
       {m.photo ? (
         <img
           src={m.photo}

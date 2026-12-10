@@ -37,7 +37,7 @@ function CaseText({ p, i, n, clamp = false }) {
         <ul className="mt-5 max-w-md space-y-1.5 text-[13.5px] text-bone/60">
           {p.highlights.slice(0, clamp ? 3 : 6).map((h) => (
             <li key={h} className="flex gap-3">
-              <span className="mt-[9px] h-px w-3 shrink-0 bg-electric" />
+              <span className="mt-[9px] h-px w-4 shrink-0 bg-gradient-to-r from-electric to-[#b36bff]" />
               {h}
             </li>
           ))}
@@ -161,7 +161,7 @@ function PinnedWork({ projects }) {
 
           <div className="col-span-7 flex items-center">
             <div
-              className="relative max-h-full w-full overflow-hidden border border-bone/10 bg-graphite-900"
+              className="grad-border relative max-h-full w-full overflow-hidden bg-graphite-900"
               style={{ aspectRatio: '5 / 4' }}
               onPointerMove={onMove}
               onPointerLeave={() => { ptr.current.h = 0 }}
@@ -197,7 +197,7 @@ function StackedWork({ projects }) {
         {projects.map((p, i) => (
           <article key={p.id} className="grid gap-8 md:grid-cols-12 md:gap-10">
             <div data-clip className={'md:col-span-7 ' + (i % 2 ? 'md:order-2' : '')}>
-              <Poster project={p} index={i} total={n} className="block aspect-[5/4] w-full border border-bone/10" />
+              <Poster project={p} index={i} total={n} className="grad-border block aspect-[5/4] w-full" />
             </div>
             <div data-fade className={'md:col-span-5 md:flex md:flex-col md:justify-center ' + (i % 2 ? 'md:order-1' : '')}>
               <CaseText p={p} i={i} n={n} />

@@ -2,7 +2,8 @@
 // Each is drawn as line-art on graphite (one motif per project type), so the
 // 3D showcase always has real imagery. Upload a real screenshot in Admin to replace it.
 
-const TEAL = '#19f0d2'
+let TEAL = '#19f0d2' // current poster accent; set per project in drawPoster
+const ACCENTS = ['#19f0d2', '#a78bfa', '#ff5fb0', '#6fa8ff', '#ffb86b']
 const BG = '#0a0b0d'
 const bone = (a) => `rgba(236,235,229,${a})`
 
@@ -191,8 +192,15 @@ export async function drawPoster(canvas, project, index, total, width = 1024) {
   const c = canvas.getContext('2d')
   const k = W / 1000
   c.setTransform(k, 0, 0, k, 0, 0)
+  TEAL = ACCENTS[index % ACCENTS.length]
   c.fillStyle = BG
   c.fillRect(0, 0, 1000, 800)
+  // accent hairline across the top edge
+  const edge = c.createLinearGradient(0, 0, 1000, 0)
+  edge.addColorStop(0, TEAL)
+  edge.addColorStop(1, 'rgba(0,0,0,0)')
+  c.fillStyle = edge
+  c.fillRect(0, 0, 1000, 5)
 
   // grid
   c.lineWidth = 1

@@ -18,7 +18,7 @@ export function Lines({ as: Tag = 'h2', lines, className = '', label, intro = fa
 }
 
 // Words brighten as you scroll through the paragraph.
-export function ScrubText({ text, className = '' }) {
+export function ScrubText({ text, className = '', accent = [] }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const mm = gsap.matchMedia()
@@ -40,7 +40,7 @@ export function ScrubText({ text, className = '' }) {
   return (
     <p ref={ref} className={className}>
       {text.split(' ').map((w, i) => (
-        <span key={i} className="w">
+        <span key={i} className={'w' + (accent.includes(w.toLowerCase().replace(/[^a-z]/g, '')) ? ' grad-text' : '')}>
           {w}{' '}
         </span>
       ))}
