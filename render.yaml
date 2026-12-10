@@ -1,10 +1,18 @@
 # One-touch deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
 # Render will ask you for ADMIN_ID and ADMIN_PASSWORD (kept secret, never in git).
+#
+# NOTE: this is a Node *web service* (it runs server/index.js: admin login,
+# content API and uploads). A service that was previously created as a
+# *Static Site* cannot be converted -- it serves only the frontend, so /admin
+# shows "The backend isn't reachable". Delete the old static site and deploy
+# this Blueprint as a new service (the new name below avoids a clash).
 services:
   - type: web
-    name: betelmatrix-freelancing
+    name: betelmatrix-studio
     runtime: node
     plan: free
+    branch: main
+    autoDeploy: true
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
