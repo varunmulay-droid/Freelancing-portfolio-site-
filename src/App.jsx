@@ -5,6 +5,7 @@ import { useReducedMotion } from './hooks/useMedia.js'
 import { useSmoothScroll } from './hooks/useSmoothScroll.js'
 import Nav from './components/Nav.jsx'
 import Cursor from './components/Cursor.jsx'
+import BriefModal from './components/BriefModal.jsx'
 import Hero from './components/Hero.jsx'
 import Statement from './components/Statement.jsx'
 import Capabilities from './components/Capabilities.jsx'
@@ -83,6 +84,7 @@ export default function App() {
       <div className="aurora" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <div ref={bar} className="progress" aria-hidden="true" />
       <Cursor />
+      <BriefModal brand={data.brand} />
       <Nav brand={data.brand} admin={admin} />
       <div id="main">
         {admin ? (

@@ -1,19 +1,12 @@
 import Magnetic from './Magnetic.jsx'
 import { Lines } from './Reveal.jsx'
-
-function primaryAction(brand) {
-  if (brand.email) return { href: `mailto:${brand.email}`, label: brand.email }
-  if (brand.whatsapp) return { href: `https://wa.me/${brand.whatsapp.replace(/\D/g, '')}`, label: 'WhatsApp us' }
-  if (brand.instagram) return { href: brand.instagram, label: 'Message on Instagram' }
-  return { href: brand.github, label: 'See our GitHub' }
-}
+import { openBrief } from './BriefModal.jsx'
 
 export default function Contact({ brand }) {
-  const act = primaryAction(brand)
   const socials = [
+    ['Instagram', brand.instagram],
     ['GitHub', brand.github],
     ['Hugging Face', brand.huggingface],
-    ['Instagram', brand.instagram],
   ].filter(([, u]) => u)
 
   return (
@@ -27,19 +20,17 @@ export default function Contact({ brand }) {
       />
       <div id="contact-h" className="mt-14 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
         <p data-fade className="max-w-sm text-[15px] leading-relaxed text-bone/60">
-          Tell us what you need — a website, a model, or both. We reply with a plan and a clear quote.
+          Tell us what you need — a website, a model, or both. Fill in a short brief and it lands straight in our WhatsApp.
         </p>
         <Magnetic strength={0.4}>
-          <a
-            href={act.href}
-            target={act.href.startsWith('mailto') ? undefined : '_blank'}
-            rel="noreferrer"
-            data-cursor="Go"
+          <button
+            type="button"
+            onClick={openBrief}
+            data-cursor="Brief"
             className="grid h-40 w-40 place-items-center rounded-full bg-gradient-to-br from-electric via-[#6fa8ff] to-[#9b6bff] px-4 text-center text-[13px] font-medium uppercase leading-tight tracking-wide text-ink transition-transform duration-500 hover:scale-105 md:h-48 md:w-48"
           >
             Start a<br />project
-            <span className="sr-only"> — {act.label}</span>
-          </a>
+          </button>
         </Magnetic>
       </div>
 

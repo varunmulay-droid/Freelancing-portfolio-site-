@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import Logo from './Logo.jsx'
 import Magnetic from './Magnetic.jsx'
+import { openBrief } from './BriefModal.jsx'
 import { scrollToId } from '../lib/lenis.js'
 
 const links = [
@@ -46,7 +47,7 @@ export default function Nav({ brand, admin }) {
             </a>
           ))}
           <Magnetic strength={0.25}>
-            <a href="#contact" onClick={go('contact')} className="btn-pill">Start a project</a>
+            <button type="button" onClick={openBrief} className="btn-pill">Start a project</button>
           </Magnetic>
         </nav>
         <button
@@ -78,6 +79,7 @@ export default function Nav({ brand, admin }) {
                 </motion.li>
               ))}
             </ul>
+            <button type="button" onClick={() => { setOpen(false); openBrief() }} className="btn-pill btn-solid mt-8">Start a project</button>
             <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/50">{brand.tagline} · {brand.credit}</p>
           </motion.div>
         )}
