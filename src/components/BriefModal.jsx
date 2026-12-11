@@ -96,7 +96,7 @@ export default function BriefModal({ brand }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/85 px-4 py-10 backdrop-blur-sm md:items-center"
+          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto overscroll-contain bg-ink/85 px-3 py-4 backdrop-blur-sm sm:px-6 sm:py-10"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
           data-lenis-prevent
@@ -104,16 +104,18 @@ export default function BriefModal({ brand }) {
           <motion.form
             onSubmit={submit}
             role="dialog" aria-modal="true" aria-labelledby="brief-h"
-            className="grad-border relative w-full max-w-2xl bg-[#0b0c10] p-6 md:p-9"
+            className="grad-border relative my-auto w-full max-w-2xl bg-[#0b0c10] p-5 sm:p-7 md:p-9"
             initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
           >
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center border border-bone/20 text-bone/70 hover:text-bone">✕</button>
+            <div className="sticky top-2 z-10 flex h-0 justify-end sm:top-4">
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center border border-bone/20 bg-[#0b0c10] text-bone/70 hover:text-bone">✕</button>
+            </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">Project brief</p>
-            <h2 id="brief-h" className="mt-3 font-display text-5xl leading-none md:text-6xl">Start a <em className="grad-text pr-1">project</em></h2>
+            <h2 id="brief-h" className="mt-3 pr-12 font-display text-5xl leading-none md:text-6xl">Start a <em className="grad-text pr-1">project</em></h2>
             <p className="mt-3 max-w-md text-sm text-bone/60">Fill this in and it opens WhatsApp with your brief ready to send to us. The more detail, the sharper our quote.</p>
 
-            <div className="mt-8 grid gap-5">
+            <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="adm-label">Name / Company *<input ref={first} value={f.name} onChange={set('name')} autoComplete="name" /></label>
                 <label className="adm-label">Location<input value={f.location} onChange={set('location')} placeholder="City, Country" autoComplete="address-level2" /></label>
@@ -180,10 +182,12 @@ export default function BriefModal({ brand }) {
               </div>
             </div>
 
-            {err && <p role="alert" className="mt-5 text-sm text-[#ff8aa5]">{err}</p>}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="sticky -bottom-4 z-10 -mx-5 sm:-bottom-10 -mb-5 mt-6 border-t border-bone/10 bg-[#0b0c10]/95 px-5 py-4 backdrop-blur sm:-mx-7 sm:-mb-7 sm:px-7 md:-mx-9 md:-mb-9 md:px-9">
+            {err && <p role="alert" className="mb-3 text-sm text-[#ff8aa5]">{err}</p>}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <button type="submit" className="btn-pill btn-solid">Send on WhatsApp ↗</button>
               <span className="text-xs text-bone/45">Opens WhatsApp with your brief filled in. You press send.</span>
+            </div>
             </div>
           </motion.form>
         </motion.div>
